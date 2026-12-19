@@ -20,7 +20,7 @@ export async function renderPdf(html) {
     await page.setContent(html)
     await page.emulateMedia({ media: 'print' })
     // Maintain one sheet per section for longer business descriptions.
-    for (let attempt = 0; attempt < 8; attempt++) {
+    for (let attempt = 0; attempt < 14; attempt++) {
       const fits = await page.evaluate(() => {
         let done = true
         for (const s of globalThis.document.querySelectorAll('section')) {

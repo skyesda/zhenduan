@@ -55,11 +55,14 @@ test('手册 15 分：价格区间由工作量乘费率得到，工期含验收�
   }
 })
 
-test('手册 20 分：报告可下载为完整四页，交付材料齐全', { skip: !existsSync(pdfs) }, () => {
+test('手册 20 分：报告可下载为完整七页，交付材料齐全', { skip: !existsSync(pdfs) }, () => {
   const html = printReport(samples[0])
   assert.match(html, /^<!doctype html>/)
-  assert.equal((html.match(/<section>/g) || []).length, 4, '总览与三个方案各一页')
+  assert.equal((html.match(/<section>/g) || []).length, 7, '总览、全链路、路线图、三个方案与价值页各一页')
   assert.match(html, /诊断总览/)
+  assert.match(html, /四域全链路场景地图/)
+  assert.match(html, /三阶段转型路线图/)
+  assert.match(html, /投入产出测算口径与价值验证/)
   assert.match(html, /AI 转型诊断报告/)
   assert.match(html, /name="color-scheme" content="light"/)
   assert.equal(readdirSync(pdfs).filter((name) => name.endsWith('.pdf')).length, 3)

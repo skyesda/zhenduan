@@ -9,6 +9,7 @@ import { Modal, Guide } from './Dialogs'
 import { Library } from './Library'
 import { Running } from './Progress'
 import { Providers } from './Providers'
+import { Value } from './Value'
 
 export function App() {
   const [data, change] = useState(readDraft)
@@ -132,6 +133,12 @@ export function App() {
       setStage('')
     }
   }
+  const openSample = (i) => {
+    if (samples[i]) {
+      setView(2)
+      open(samples[i])
+    } else message('请稍后重试')
+  }
   const close = () => popup(null)
   return (
     <>
@@ -160,17 +167,12 @@ export function App() {
               <Chat {...{ data, change, edit, reset, analyze, status }} />
               <div className="side">
                 <Profile {...{ data, edit }} />
-                <Samples
-                  open={(i) => {
-                    if (samples[i]) {
-                      setView(2)
-                      open(samples[i])
-                    } else message('请稍后重试')
-                  }}
-                />
+                <Samples open={openSample} />
               </div>
             </div>
           </>
+        ) : view === 3 ? (
+          <Value samples={samples} go={go} open={openSample} />
         ) : (
           <Library
             key={view}

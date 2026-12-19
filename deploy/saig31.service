@@ -1,0 +1,28 @@
+# SAIG 31 知序 AI · 企业 AI 转型快速诊断
+# 内部 Node 服务仅监听 127.0.0.1:3131，由 Nginx 反向代理 /api/
+[Unit]
+Description=SAIG 31 Zhixu AI Enterprise Diagnosis (127.0.0.1:3131)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/saig31
+Environment=NODE_ENV=production
+Environment=PORT=3131
+Environment=CHROME_PATH=/opt/chrome/chrome
+Environment=HOME=/opt/saig31/data
+Environment=PATH=/opt/node22/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+EnvironmentFile=/etc/saig31.env
+ExecStart=/opt/node22/bin/node /opt/saig31/server/index.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/saig31/data
+
+[Install]
+WantedBy=multi-user.target

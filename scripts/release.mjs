@@ -61,6 +61,8 @@ const app = {
     'src/interview.mjs',
     'src/format.mjs',
     'src/feasibility.mjs',
+    'src/insight.mjs',
+    'src/evidence.mjs',
   ])),
 }
 const materials = await folder('交付材料', (f) => /\.(?:pdf|png)$/.test(f))

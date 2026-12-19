@@ -502,11 +502,22 @@
     font-size: 22px;
   }
   .tabBar {
+    flex-wrap: wrap;
     gap: 0;
-    justify-content: space-between;
+    justify-content: flex-start;
+    border-bottom: 0;
+    margin-bottom: 14px;
   }
   .tabBar button {
-    font-size: clamp(12px, 3.6vw, 14px);
+    flex: 1 0 24%;
+    height: 42px;
+    font-size: clamp(11px, 3.2vw, 13px);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabBar .currentTab:after {
+    left: 18%;
+    right: 18%;
+    height: 2px;
   }
   .detail,
   .summary {

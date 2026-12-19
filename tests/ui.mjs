@@ -3,6 +3,15 @@ import { port } from '../server/config.mjs'
 import { mkdir, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { examples } from '../src/interview.mjs'
+const reportTabs = [
+  '诊断总览',
+  '全链路场景',
+  '智能体方案',
+  '转型路线图',
+  '工期与报价',
+  '价值测算',
+  '访谈记录',
+]
 const browser = await openBrowser()
 const base = process.env.UI_TEST_URL || 'http://127.0.0.1:' + port
 const live = process.argv.includes('--live')
@@ -120,6 +129,20 @@ try {
   await capture(page, '04_实施与验收')
   await click('工期与报价')
   await capture(page, '05_工期与报价')
+  await click('全链路场景')
+  await page.getByText('四域全链路场景地图').waitFor()
+  await capture(page, '06_全链路场景')
+  await click('转型路线图')
+  await page.getByText('三阶段转型路线图').waitFor()
+  await capture(page, '07_转型路线图')
+  await click('价值测算')
+  await page.getByText('投入产出测算沙盘').waitFor()
+  await capture(page, '08_价值测算')
+  await click('方案价值')
+  await page.getByText('让企业 AI 转型方案可诊断、可复算、可落地').waitFor()
+  await capture(page, '09_方案价值')
+  await click('样例报告')
+  await page.locator('.libCard .see').first().click()
   for (const mode of ['light', 'dark']) {
     if (mode === 'dark') await click('切换到深色模式')
     await theme(mode)
@@ -139,11 +162,16 @@ try {
         })
         assert.deepEqual(overflow, [], [width, mode, label].join(' '))
       }
-      for (const label of ['诊断总览', '智能体方案', '工期与报价', '访谈记录']) {
+      for (const label of reportTabs) {
         await click(label)
         await fit(label)
         if (width === 390 && label === '工期与报价') await capture(page, mode + '-mobile-price')
+        if (width === 390 && label === '全链路场景') await capture(page, mode + '-mobile-chain')
+        if (width === 390 && label === '价值测算') await capture(page, mode + '-mobile-value')
       }
+      await click('方案价值')
+      await fit('方案价值')
+      if (width === 390) await capture(page, mode + '-mobile-plan')
       await click('诊断工作台')
       await fit('工作台')
       if (width === 390) await capture(page, mode + '-mobile')

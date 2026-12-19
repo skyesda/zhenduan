@@ -23,7 +23,7 @@
     section {
       width: 210mm;
       min-height: 296mm;
-      padding: 13mm 15mm 11mm;
+      padding: 11mm 14mm 10mm;
       display: flex;
       flex-direction: column;
     }
@@ -64,8 +64,8 @@
       margin: 0;
     }
     h1 {
-      font-size: 30px;
-      margin-top: 20px;
+      font-size: 27px;
+      margin-top: 13px;
       letter-spacing: 0.5px;
     }
     .subtitle {
@@ -73,8 +73,8 @@
       color: #566e68;
     }
     h2 {
-      font-size: 17px;
-      margin: 20px 0 9px;
+      font-size: 16px;
+      margin: 13px 0 6px;
     }
     h2 span {
       margin-right: 10px;
@@ -84,16 +84,17 @@
       font-size: 14px;
     }
     .steps {
-      margin-top: 17px;
-      gap: 9px;
+      margin-top: 12px;
+      gap: 8px;
       align-items: stretch;
     }
     .steps div {
       width: 25%;
       border-radius: 9px;
       background: #ebf7f1;
-      padding: 11px 13px;
-      font-size: 13px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.55;
     }
     .steps p {
       margin-top: 4px;
@@ -122,8 +123,9 @@
     }
     td,
     th {
-      padding: 8px 10px;
+      padding: 6px 9px;
       border-bottom: 1px solid #e1ebe7;
+      line-height: 1.55;
     }
     th {
       background: #ebf7f1;
@@ -137,16 +139,17 @@
       justify-content: flex-start;
       gap: 15px;
       border-left: 3px solid #0b9c74;
-      margin-top: 10px;
-      padding: 5px 13px;
+      margin-top: 8px;
+      padding: 4px 12px;
       background: #f2f9f6;
     }
     .bar b {
       white-space: nowrap;
     }
     .note {
-      font-size: 13px;
-      margin-top: 8px;
+      font-size: 12px;
+      margin-top: 6px;
+      line-height: 1.55;
     }
     footer {
       margin-top: auto;
@@ -159,23 +162,26 @@
   <section>
     <header><b>LOGO_HERE 知序 AI</b>SAIG 2026　 /　订单 #31　 /　T06 社区与本地服务</header>
     <h1>企业 AI 转型快速诊断</h1>
-    <p class="subtitle">企业来电咨询时，用 8 轮对话确定先试什么、由谁负责、如何验收，以及需要多少投入。</p>
+    <p class="subtitle">
+      企业来电咨询时，用 8
+      轮对话看清生产、运营、管理与决策全链路，确定先试什么、由谁负责、如何验收，以及需要多少投入。
+    </p>
     <div class="steps">
       <div>
         <h3>01　访谈</h3>
-        <p>根据行业和痛点追问流程、数据、权限、预算与目标。</p>
+        <p>根据行业和痛点追问流程、数据、权限、预算与目标，实时更新企业画像。</p>
       </div>
       <div>
-        <h3>02　分析</h3>
-        <p>核对回答。已配置的模型服务提取流程卡点、待核信息和候选任务。</p>
+        <h3>02　诊断</h3>
+        <p>生成成熟度五维评估、四域全链路场景地图与三个职责互补的智能体方案。</p>
       </div>
       <div>
-        <h3>03　筛选</h3>
-        <p>锁定核心任务，再选输入准备和异常交接方案。</p>
+        <h3>03　规划</h3>
+        <p>输出三阶段转型路线图、数据与安全治理清单、风险登记与人工复核边界。</p>
       </div>
       <div>
-        <h3>04　交付</h3>
-        <p>生成岗位工作流，核算工期和费用，下载 PDF 或网页版。</p>
+        <h3>04　测算</h3>
+        <p>逐项复算工期与费用，用企业自填假设做投入测算，下载 7 页 PDF 或网页版。</p>
       </div>
     </div>
     <h2><span>01</span>五分钟现场演示</h2>
@@ -192,15 +198,20 @@
       </tr>
       <tr>
         <td>2–3 分钟</td>
-        <td>核对访谈并生成报告，查看现状、优先试点理由、待确认事项及三个智能体。</td>
+        <td>生成报告，查看诊断总览、成熟度五维雷达，以及“全链路场景”四域地图与缺口。</td>
       </tr>
       <tr>
         <td>3–4 分钟</td>
-        <td>在“智能体方案”切换方案，检查数据来源、异常退回、人工审批和回放验收条件。</td>
+        <td>
+          在“智能体方案”检查数据来源、异常退回、人工审批与验收条件；在“转型路线图”查看阶段门禁与治理清单。
+        </td>
       </tr>
       <tr>
         <td>4–5 分钟</td>
-        <td>在“工期与报价”逐项复算，并下载 PDF。在“样例报告”对比餐饮和物流的不同建议。</td>
+        <td>
+          在“工期与报价”逐项复算，在“价值测算”调整参数查看假设驱动测算，下载 7 页
+          PDF；“方案价值”页可查看模块与创新亮点。
+        </td>
       </tr>
     </table>
     <h2><span>02</span>以澄川精密制造为例</h2>
@@ -233,8 +244,9 @@
       免安装版自带运行环境。在右上角“模型配置”中接入服务商并测试连通后可云端分析，也可选本地规则初筛。
     </p>
     <p class="note">
-      三家企业及访谈均为虚构。三次样例模型分析耗时约 6.4–7.3
-      秒，不含人工访谈，实际取决于网络与接口。提交前先脱敏，密钥加密后仅存本机。草稿和历史保存在本浏览器，可重置或删除。
+      三家企业及访谈均为虚构。报告为 7
+      页：诊断总览、全链路场景、路线图与治理、三个方案与价值页。三次样例模型分析耗时约 6.4–7.3
+      秒，不含人工访谈，实际取决于网络与接口。提交前先脱敏，密钥加密后仅存本机。草稿和历史保存在本浏览器，可重置或删除。价值测算仅按企业自填假设计算，不构成平台对收益的承诺。
     </p>
     <footer>
       <span>选手编号　________________</span><span>提交时间　________________</span

@@ -8,6 +8,7 @@ import {
   FileDown,
   Workflow,
   SlidersHorizontal,
+  Target,
 } from 'lucide-react'
 import { City } from './art'
 import { ThemeToggle } from './ThemeToggle'
@@ -16,6 +17,7 @@ export const nav = [
   ['诊断工作台', LayoutDashboard],
   ['报告中心', FolderOpen],
   ['样例报告', BookOpen],
+  ['方案价值', Target],
 ]
 export function Header({ view, go, help, model, status }) {
   const hint = status?.configured ? '当前模型：' + (status.providerLabel || status.model) : '尚未配置模型'
@@ -67,18 +69,18 @@ export function Hero() {
       <div className="intro">
         <h1>企业 AI 转型快速诊断</h1>
         <p>
-          从日常工作中找出适合 AI 的任务，<span>比较试点工期和费用。</span>
+          从一次访谈看清生产、运营、管理与决策全链路，<span>比较试点方案、路线图与投入。</span>
         </p>
         <div className="meta">
           <span>
             <MessageSquareText />8 轮对话
           </span>
           <span>
-            <Workflow />3 个方案
+            <Workflow />
+            四域全链路
           </span>
           <span>
-            <FileDown />
-            可下载报告
+            <FileDown />7 页报告
           </span>
         </div>
       </div>

@@ -1,0 +1,1417 @@
+/* Insight, value page and new report modules. Theme tokens come from theme.css. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+  background: var(--pale);
+  color: var(--green);
+  white-space: nowrap;
+}
+.pill.new {
+  background: var(--highlight);
+  color: var(--green-ink);
+}
+.pill.warn {
+  background: var(--warm);
+  color: var(--orange);
+}
+.pill.blue {
+  background: var(--cool);
+  color: var(--blue);
+}
+.pill.plain {
+  background: var(--soft);
+  color: var(--sub);
+}
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 30px 0 14px;
+}
+.sectionHead h2 {
+  font-size: 21px;
+}
+.sectionHead p {
+  color: var(--sub);
+  font-size: 13.5px;
+  margin-top: 5px;
+  line-height: 1.7;
+}
+
+/* ---------- Radar & meters ---------- */
+.insightGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+.insightCard {
+  padding: 24px 26px;
+  min-width: 0;
+}
+.insightCard h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.insightCard h3 svg {
+  color: var(--mint);
+  width: 20px;
+  height: 20px;
+}
+.insightCard > small {
+  display: block;
+  margin-bottom: 8px;
+}
+.radarWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 12px;
+  align-items: center;
+}
+.radar {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.radarGrid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.radarAxis {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.radarNow {
+  fill: color-mix(in srgb, var(--mint) 20%, transparent);
+  stroke: var(--mint);
+  stroke-width: 2;
+}
+.radarTarget {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  opacity: 0.8;
+}
+.radarDot {
+  fill: var(--surface);
+  stroke: var(--mint);
+  stroke-width: 2;
+}
+.radarLabel {
+  fill: var(--body);
+  font-size: 11px;
+  font-weight: 600;
+}
+.radarScore {
+  fill: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+.radarLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 4px;
+}
+.radarLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.radarLegend i {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--mint);
+  display: inline-block;
+}
+.radarLegend i.dashed {
+  background: repeating-linear-gradient(90deg, var(--blue) 0 4px, transparent 4px 7px);
+}
+.scorePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.scoreBig {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.scoreBig strong {
+  font-size: 38px;
+  line-height: 1;
+  color: var(--green);
+  letter-spacing: -1px;
+}
+.scoreBig span {
+  font-size: 13px;
+  color: var(--sub);
+}
+.scorePanel p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--body);
+}
+.dimList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.dimList > div {
+  display: grid;
+  grid-template-columns: 78px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--body);
+}
+.dimList b {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.dimList strong {
+  color: var(--green);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.meterTrack {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--soft);
+  overflow: hidden;
+  min-width: 0;
+}
+.meterTrack i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--mint), var(--green));
+}
+.domainMeters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.domainMeter {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--soft);
+  min-width: 0;
+}
+.domainMeterHead {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.domainMeterHead b {
+  font-size: 14px;
+  color: var(--ink);
+}
+.domainMeterHead span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.domainMeterHead strong {
+  margin-left: auto;
+  color: var(--green);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.domainMeter small {
+  display: block;
+  margin-top: 7px;
+  font-size: 11.5px;
+}
+.maturityCards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.maturityCard {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px 15px;
+  background: var(--surface);
+  min-width: 0;
+}
+.maturityCard header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.maturityCard b {
+  font-size: 14px;
+}
+.maturityCard strong {
+  color: var(--green);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.maturityCard .level {
+  display: block;
+  font-size: 11.5px;
+  color: var(--sub);
+  margin: 2px 0 8px;
+}
+.maturityCard p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--body);
+}
+.maturityCard .action {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  color: var(--green-ink);
+  font-size: 12.5px;
+}
+
+/* ---------- Full-chain scenarios ---------- */
+.chainSummary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.chainStat {
+  padding: 16px 18px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+.chainStat b {
+  display: block;
+  font-size: 24px;
+  color: var(--green);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.chainStat span {
+  font-size: 12.5px;
+  color: var(--sub);
+}
+.domainGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.domainCard {
+  padding: 22px 24px;
+  min-width: 0;
+}
+.domainCard header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.domainCard header b {
+  font-size: 17px;
+}
+.domainCard header .badgeName {
+  font-size: 12px;
+  color: var(--green);
+  background: var(--pale);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-weight: 600;
+}
+.domainCard header strong {
+  margin-left: auto;
+  color: var(--green);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.domainCard > small {
+  display: block;
+  margin-bottom: 10px;
+}
+.domainCard .anchor {
+  font-size: 12.5px;
+  color: var(--sub);
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 8px 11px;
+  line-height: 1.65;
+  margin: 8px 0 12px;
+  overflow-wrap: anywhere;
+}
+.scenarioList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.scenarioRow {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 11px 13px;
+  background: var(--surface);
+}
+.scenarioRow.pilot {
+  border-color: var(--mint);
+  background: var(--pale);
+}
+.scenarioTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.scenarioTop b {
+  font-size: 14px;
+  color: var(--ink);
+}
+.scenarioTop .pill {
+  margin-left: auto;
+}
+.scenarioRow p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--body);
+  margin-top: 5px;
+}
+.scenarioRow .metaLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.domainGap {
+  margin-top: 11px;
+  font-size: 12.5px;
+  color: var(--green-ink);
+  line-height: 1.65;
+}
+.gapList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.gapItem {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--warm);
+  color: var(--orange);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.gapItem b {
+  white-space: nowrap;
+}
+
+/* ---------- Value levers & roadmap ---------- */
+.levers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 6px 0 16px;
+}
+.lever {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px 14px;
+  background: var(--soft);
+}
+.lever b {
+  font-size: 13.5px;
+  color: var(--green-ink);
+}
+.lever p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin-top: 4px;
+}
+.roadmapPhases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.phaseCard {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.phaseCard:nth-child(1) {
+  border-top: 4px solid var(--mint);
+}
+.phaseCard:nth-child(2) {
+  border-top: 4px solid var(--blue);
+}
+.phaseCard:nth-child(3) {
+  border-top: 4px solid var(--orange);
+}
+.phaseHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.phaseHead b {
+  font-size: 16px;
+}
+.phaseHead span {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--sub);
+  white-space: nowrap;
+}
+.phaseCard > small {
+  display: block;
+  margin-bottom: 8px;
+}
+.phaseCard h4 {
+  font-size: 13px;
+  color: var(--green);
+  margin: 10px 0 4px;
+}
+.phaseCard ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--body);
+}
+.phaseCard .gate {
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--green-ink);
+}
+.milestoneBar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.milestone {
+  position: relative;
+  padding: 12px 12px 10px;
+  border-radius: 11px;
+  background: var(--soft);
+  font-size: 12.5px;
+  color: var(--body);
+}
+.milestone b {
+  display: block;
+  color: var(--green);
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+.governanceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.checkItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--soft);
+}
+.checkItem svg {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  color: var(--mint);
+  flex-shrink: 0;
+}
+.checkItem.todo svg {
+  color: var(--orange);
+}
+.checkItem b {
+  font-size: 13.5px;
+}
+.checkItem p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin-top: 2px;
+}
+.riskTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+}
+.riskTable th {
+  background: var(--soft);
+  color: var(--body);
+  padding: 9px 10px;
+  font-weight: 600;
+}
+.riskTable td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.6;
+  color: var(--body);
+}
+.riskTable td b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.riskLevel {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.riskLevel.high {
+  background: var(--warm);
+  color: var(--orange);
+}
+.riskLevel.mid {
+  background: var(--cool);
+  color: var(--blue);
+}
+.riskLevel.low {
+  background: var(--pale);
+  color: var(--green);
+}
+.boundaryList {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--body);
+}
+
+/* ---------- Cost bar & sandbox ---------- */
+.costBar {
+  margin: 16px 0 6px;
+}
+.costTrack {
+  display: flex;
+  height: 16px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--soft);
+  gap: 2px;
+}
+.costTrack span {
+  display: block;
+  height: 100%;
+}
+.tone0 {
+  background: var(--mint);
+}
+.tone1 {
+  background: var(--blue);
+}
+.tone2 {
+  background: #d9a441;
+}
+.tone3 {
+  background: var(--orange);
+}
+.tone4 {
+  background: #8a7bd8;
+}
+.costLegend {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.costLegend > div {
+  min-width: 0;
+  font-size: 12px;
+  color: var(--body);
+}
+.costLegend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 5px;
+}
+.costLegend span {
+  color: var(--sub);
+}
+.costLegend b {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.costLegend small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+}
+.sandbox {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 20px;
+  padding: 24px 26px;
+  margin-top: 16px;
+}
+.sandboxForm {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.sandboxField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.sandboxField span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sandboxField b {
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.sandboxField input[type='range'] {
+  width: 100%;
+  accent-color: var(--green);
+  margin: 0;
+}
+.sandboxField input[type='number'] {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 7px 10px;
+  color: var(--ink);
+  background: var(--surface);
+  width: 100%;
+}
+.sandboxOut {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.sandboxStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.sandboxStat {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--soft);
+}
+.sandboxStat span {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+}
+.sandboxStat b {
+  display: block;
+  font-size: 20px;
+  color: var(--green);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.sandboxStat small {
+  display: block;
+  font-size: 11.5px;
+  margin-top: 3px;
+}
+.scenarioBars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.scenarioBar {
+  display: grid;
+  grid-template-columns: 64px 1fr 128px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--body);
+}
+.scenarioBar b {
+  text-align: right;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.disclaimer {
+  border-radius: 11px;
+  background: var(--warm);
+  color: var(--orange);
+  padding: 11px 14px;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.valueNote {
+  border-radius: 11px;
+  background: var(--pale);
+  color: var(--green-ink);
+  padding: 11px 14px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+.formulaBox {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--body);
+  background: var(--soft);
+}
+.formulaBox b {
+  color: var(--green);
+}
+.metricTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+  margin-top: 10px;
+}
+.metricTable th {
+  background: var(--soft);
+  color: var(--body);
+  padding: 10px 12px;
+  font-weight: 600;
+}
+.metricTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--body);
+  line-height: 1.65;
+  vertical-align: top;
+}
+.metricTable td b {
+  color: var(--ink);
+}
+
+/* ---------- Value page ---------- */
+.valuePage {
+  padding-top: 34px;
+}
+.valueHero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 34px 38px;
+  background: linear-gradient(135deg, var(--pale), var(--surface) 62%);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 24px;
+  align-items: center;
+}
+.valueHero h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+.valueHero p {
+  color: var(--body);
+  line-height: 1.8;
+  font-size: 14.5px;
+  max-width: 680px;
+}
+.valueHero .pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.valueHeroStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.valueHeroStats div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px 16px;
+}
+.valueHeroStats b {
+  display: block;
+  font-size: 24px;
+  color: var(--green);
+  line-height: 1.2;
+}
+.valueHeroStats span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.valueSection {
+  margin-top: 30px;
+}
+.valueSection > p.lead {
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 880px;
+  margin-bottom: 14px;
+}
+.shortGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.shortItem {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 17px 19px;
+  background: var(--surface);
+}
+.shortItem header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.shortItem header b {
+  font-size: 14.5px;
+}
+.shortItem header .pill {
+  margin-left: auto;
+}
+.shortItem p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--body);
+}
+.shortItem .fix {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+  color: var(--green-ink);
+}
+.moduleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.moduleCard {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.moduleCard header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.moduleIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--pale);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.moduleIcon svg {
+  width: 20px;
+  height: 20px;
+}
+.moduleCard header b {
+  font-size: 16px;
+}
+.moduleCard header .pill {
+  margin-left: auto;
+}
+.moduleCard dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 7px 10px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.moduleCard dt {
+  color: var(--sub);
+}
+.moduleCard dd {
+  margin: 0;
+  color: var(--body);
+}
+.moduleCard .proof {
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.65;
+}
+.innovGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.innovCard {
+  border-radius: 15px;
+  padding: 20px 22px;
+  background: linear-gradient(150deg, var(--pale), var(--surface) 70%);
+  border: 1px solid var(--line);
+}
+.innovCard header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.innovCard header b {
+  font-size: 16px;
+}
+.innovCard header .pill {
+  margin-left: auto;
+}
+.innovCard p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--body);
+}
+.innovCard .edge {
+  margin-top: 9px;
+  color: var(--green-ink);
+  font-size: 12.5px;
+}
+.reqGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.reqCard {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 19px 21px;
+  background: var(--surface);
+}
+.reqCard header {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+.reqCard header b {
+  font-size: 18px;
+  color: var(--green);
+}
+.reqCard header span {
+  color: var(--sub);
+  font-size: 12.5px;
+}
+.reqCard ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.reqCard .scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+.reqCard .metric {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+  color: var(--green-ink);
+  line-height: 1.65;
+}
+.evidenceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+.evidenceCard {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 17px 18px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.evidenceCard header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.evidenceCard header .pill {
+  margin-left: auto;
+}
+.evidenceCard b {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.evidenceCard .finding {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.evidenceCard .implication {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--green-ink);
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.evidenceCard small {
+  font-size: 11.5px;
+}
+.caseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 13px;
+}
+.caseCard {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  background: var(--soft);
+}
+.caseCard header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.caseCard header b {
+  font-size: 15px;
+}
+.caseCard header span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.caseCard p {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--body);
+}
+.caseCard .caseMeta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--green-ink);
+}
+.judgeTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.judgeTable th {
+  background: var(--soft);
+  color: var(--body);
+  padding: 11px 13px;
+  font-weight: 600;
+}
+.judgeTable td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.7;
+  color: var(--body);
+}
+.judgeTable td b {
+  color: var(--ink);
+}
+.judgeTable th:nth-child(2),
+.judgeTable td:nth-child(2) {
+  white-space: nowrap;
+}
+.judgeTable tr:last-child td {
+  border-bottom: 0;
+}
+.chain {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.chainStep {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px 14px 13px;
+  background: var(--surface);
+}
+.chainStep b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--green);
+  margin-bottom: 5px;
+}
+.chainStep b i {
+  font-style: normal;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--pale);
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+}
+.chainStep p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--body);
+}
+.compareWrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.compareTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+  min-width: 720px;
+}
+.compareTable th {
+  padding: 12px 14px;
+  background: var(--soft);
+  color: var(--body);
+  font-weight: 600;
+}
+.compareTable th:last-child {
+  color: var(--green);
+  background: var(--pale);
+}
+.compareTable td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--body);
+  line-height: 1.65;
+  vertical-align: top;
+}
+.compareTable td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+.compareTable td:last-child {
+  color: var(--green-ink);
+  background: color-mix(in srgb, var(--pale) 45%, transparent);
+  font-weight: 500;
+}
+.demoList {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
+}
+.demoStep {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 15px 15px 14px;
+  background: var(--surface);
+}
+.demoStep .time {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--pale);
+  border-radius: 6px;
+  padding: 2px 7px;
+  margin-bottom: 8px;
+}
+.demoStep p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--body);
+}
+.demoStep .hl {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  color: var(--green-ink);
+  font-size: 12px;
+}
+.valueCta {
+  margin-top: 30px;
+  padding: 24px 28px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, var(--pale), var(--highlight));
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.valueCta div {
+  flex: 1;
+  min-width: 240px;
+}
+.valueCta h3 {
+  margin-bottom: 4px;
+}
+.valueCta p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--body);
+}
+
+@media (max-width: 1060px) {
+  .maturityCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .evidenceGrid,
+  .caseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chain {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .demoList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .costLegend {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 880px) {
+  .insightGrid,
+  .governanceGrid,
+  .sandbox,
+  .valueHero {
+    grid-template-columns: 1fr;
+  }
+  .domainGrid,
+  .moduleGrid,
+  .innovGrid,
+  .reqGrid,
+  .shortGrid {
+    grid-template-columns: 1fr;
+  }
+  .roadmapPhases {
+    grid-template-columns: 1fr;
+  }
+  .chainSummary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .milestoneBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .valueHero {
+    padding: 26px 24px;
+  }
+}
+@media (max-width: 660px) {
+  .valuePage {
+    padding-top: 20px;
+  }
+  .valueHero h1 {
+    font-size: 24px;
+  }
+  .insightCard,
+  .domainCard,
+  .sandbox {
+    padding: 17px;
+  }
+  .radarWrap {
+    grid-template-columns: 1fr;
+  }
+  .domainMeters,
+  .maturityCards,
+  .evidenceGrid,
+  .caseGrid,
+  .gapList,
+  .levers {
+    grid-template-columns: 1fr;
+  }
+  .chain {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .demoList {
+    grid-template-columns: 1fr;
+  }
+  .sandboxStats {
+    grid-template-columns: 1fr;
+  }
+  .scenarioBar {
+    grid-template-columns: 56px 1fr 104px;
+    font-size: 11.5px;
+  }
+  .costLegend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .riskTable thead {
+    display: none;
+  }
+  .riskTable tr {
+    display: block;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 0;
+  }
+  .riskTable td {
+    display: block;
+    border: 0;
+    padding: 3px 0;
+  }
+  .moduleCard dl {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .valueHeroStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
