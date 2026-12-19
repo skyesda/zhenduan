@@ -1,0 +1,76 @@
+/* Shared theme tokens for the workspace, dialogs and report viewer. */
+:root {
+  --page: #f5f8f7;
+  --page-top: #edf8f4;
+  --halo: #d3f5ebaa;
+  --surface: #ffffff;
+  --soft: #f3f7f6;
+  --pale: #ebf8f2;
+  --highlight: #dbf4e9;
+  --ink: #182d31;
+  --body: #364e4c;
+  --sub: #576d6b;
+  --line: #e1ebe7;
+  --border: #cbdcd6;
+  --mint: #008464;
+  --green: #007558;
+  --green-ink: #0b5d4a;
+  --action: #007e60;
+  --on-action: #ffffff;
+  --action-hover: #006c50;
+  --warm: #fff1de;
+  --orange: #a9540c;
+  --blue: #366fbd;
+  --cool: #e5efff;
+  --veil: #102e2855;
+  --scroll: #bed5cd;
+}
+:root[data-theme='dark'] {
+  --page: #0c171b;
+  --page-top: #0d201f;
+  --halo: #10624e59;
+  --surface: #152429;
+  --soft: #203238;
+  --pale: #153b35;
+  --highlight: #1c4a40;
+  --ink: #ecf6f5;
+  --body: #c8dbd9;
+  --sub: #a2b9ba;
+  --line: #2b4044;
+  --border: #40595b;
+  --mint: #52d9af;
+  --green: #66e0b8;
+  --green-ink: #a3efd8;
+  --action: #54d9ad;
+  --on-action: #092820;
+  --action-hover: #72eac3;
+  --warm: #433323;
+  --orange: #ffc583;
+  --blue: #98c3ff;
+  --cool: #233958;
+  --veil: #01090db3;
+  --scroll: #56726c;
+}
+
+.city {
+  --edge: #fff;
+  --street: #fff;
+  --grid: #85cdbb;
+  --glass-top: #b0f9df;
+  --glass-left: #40c7a5;
+  --glass-right: #119a82;
+  --roof: #f8fffe;
+  --wall: #e0f2ed;
+  --shade: #bddfd7;
+}
+[data-theme='dark'] .city {
+  --edge: #73d5bf;
+  --street: #163e3c;
+  --grid: #367e71;
+  --glass-top: #78eec4;
+  --glass-left: #197c70;
+  --glass-right: #0c544d;
+  --roof: #3a776f;
+  --wall: #24524e;
+  --shade: #173e42;
+}
